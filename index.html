@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nie bądź korpo-krewetką</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -137,11 +136,38 @@
       font-style: italic;
       color: #38bdf8;
     }
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .hero,
+      section:not(#checklista),
+      .checklist-box > h2,
+      .checklist-box > p,
+      .actions,
+      footer {
+        display: none;
+      }
+      section#checklista {
+        padding: 0;
+        max-width: 100%;
+      }
+      .checklist-box {
+        background: #ffffff;
+        padding: 0;
+        border-radius: 0;
+      }
+      .pdf-area {
+        margin-top: 0;
+        padding: 16px;
+        border: 1px solid #cbd5e1;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- SLAJD 1 -->
   <section class="hero">
     <h1>Nie bądź korpo-krewetką 🦐</h1>
     <p>
@@ -156,7 +182,6 @@
     <a href="#checklista" class="btn">Przejdź do checklisty PDF ↓</a>
   </section>
 
-  <!-- BŁĘDY I KONSEKWENCJE -->
   <section>
     <div class="grid">
       <div class="card">
@@ -207,7 +232,6 @@
     </div>
   </section>
 
-  <!-- CHECKLISTA -->
   <section id="checklista">
     <div class="checklist-box">
       <h2>Teraz już wiesz, jak sobie pomóc</h2>
@@ -227,7 +251,7 @@
       </div>
 
       <div class="actions">
-        <button class="btn" onclick="pobierzPDF()">Pobierz checklistę jako PDF</button>
+        <button type="button" class="btn" onclick="pobierzPDF()">Pobierz checklistę jako PDF</button>
       </div>
     </div>
   </section>
@@ -239,14 +263,7 @@
 
   <script>
     function pobierzPDF() {
-      const element = document.getElementById('checklist-pdf');
-      html2pdf().set({
-        margin: 12,
-        filename: 'checklista-kregoslup-7-dni.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(element).save();
+      window.print();
     }
   </script>
 </body>
