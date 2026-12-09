@@ -246,30 +246,8 @@
       </div>
     </div>
 
-    <!-- AUTOMATYCZNY KOD QR DO TEJ STRONY -->
-    <div class="qr-section">
-      <h2>Kod QR do tej strony</h2>
-      <p style="color:#cbd5e1;">Po wrzuceniu strony do sieci ten kod QR automatycznie prowadzi pod jej adres (możesz go zapisać prawym przyciskiem myszy):</p>
-      <div id="qrcode"></div>
-    </div>
-  </section>
-
-  <footer>
-    W korpo zgarbiony, z krzywą sylwetką –<br />
-    i co, chcesz zostać korpo-krewetką?
-  </footer>
-
-  <script>
-    function pobierzPDF() {
-      const element = document.getElementById('checklist-pdf');
-      html2pdf().set({
-        margin: 12,
-        filename: 'checklista-kregoslup-7-dni.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(element).save();
-    }
+   
+    
 
 
     });
