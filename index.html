@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nie bądź korpo-krewetką</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -130,20 +129,6 @@
       margin-top: 22px;
       text-align: center;
     }
-    .qr-section {
-      background: #1e293b;
-      padding: 28px;
-      border-radius: 16px;
-      text-align: center;
-      margin-top: 24px;
-    }
-    #qrcode {
-      background: #ffffff;
-      padding: 16px;
-      border-radius: 12px;
-      display: inline-block;
-      margin: 18px 0;
-    }
     footer {
       text-align: center;
       padding: 45px 20px;
@@ -245,12 +230,24 @@
         <button class="btn" onclick="pobierzPDF()">Pobierz checklistę jako PDF</button>
       </div>
     </div>
+  </section>
 
-   
-    
+  <footer>
+    W korpo zgarbiony, z krzywą sylwetką –<br />
+    i co, chcesz zostać korpo-krewetką?
+  </footer>
 
-
-    });
+  <script>
+    function pobierzPDF() {
+      const element = document.getElementById('checklist-pdf');
+      html2pdf().set({
+        margin: 12,
+        filename: 'checklista-kregoslup-7-dni.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(element).save();
+    }
   </script>
 </body>
 </html>
